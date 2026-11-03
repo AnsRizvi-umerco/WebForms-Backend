@@ -221,6 +221,10 @@ async function resolveOperationsSupplier(
 }
 
 export async function attachAuth(req: AuthedRequest, _res: Response, next: NextFunction) {
+  if (req.method === "OPTIONS") {
+    return next();
+  }
+
   const token = getBearerToken(req);
   if (!token) {
     req.supplier = null;
